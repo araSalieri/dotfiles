@@ -20,6 +20,10 @@ dotfiles/
 │   └── .local/
 │       └── bin/
 │           └── fzf-preview  # preview for Ctrl+T and yazi `z`: images, PDFs, text, folders
+├── fontconfig/
+│   └── .config/
+│       └── fontconfig/
+│           └── fonts.conf   # Noto CJK JP for Japanese text
 ├── foot/
 │   └── .config/
 │       └── foot/
@@ -147,6 +151,7 @@ git clone https://github.com/<you>/dotfiles ~/dotfiles
 cd ~/dotfiles
 stow claude
 stow fish
+stow fontconfig
 stow foot
 stow fzf
 stow git
