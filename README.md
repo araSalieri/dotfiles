@@ -122,6 +122,8 @@ dotfiles/
 | [neovim](https://neovim.io/) >= 0.10 | Editor | `sudo pacman -S neovim` |
 | [kitty](https://sw.kovidgoyal.net/kitty/) | Terminal (Kitty graphics, so herdr can show images) | `sudo pacman -S kitty` |
 | [foot](https://codeberg.org/dnkl/foot) | Previous terminal, config kept | `sudo pacman -S foot` |
+| [Sarasa Gothic](https://github.com/be5invis/Sarasa-Gothic) | Japanese font (fontconfig) | `sudo pacman -S ttf-sarasa-gothic` |
+| [Noto](https://fonts.google.com/noto) | Latin font, Japanese backup (fontconfig) | `sudo pacman -S noto-fonts noto-fonts-cjk` |
 | [tmux](https://github.com/tmux/tmux) | Terminal multiplexer | `sudo pacman -S tmux` |
 | [herdr](https://herdr.dev) | Terminal workspace manager for agents | see herdr.dev |
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder | `sudo pacman -S fzf` |
