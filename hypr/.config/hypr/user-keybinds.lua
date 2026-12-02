@@ -57,6 +57,10 @@ hl.bind(mainMod .. " + ALT + G", hl.dsp.window.move({ workspace = "name:gaming" 
 hl.bind(mainMod .. " + H", hl.dsp.focus({ workspace = "name:steam" }))
 hl.bind(mainMod .. " + ALT + H", hl.dsp.window.move({ workspace = "name:steam" }))
 
+-- Discord workspace
+hl.bind(mainMod .. " + D", hl.dsp.focus({ workspace = "name:discord" }))
+hl.bind(mainMod .. " + ALT + D", hl.dsp.window.move({ workspace = "name:discord" }))
+
 -- Monitor focus/move, shifted off SHIFT+num (which is now absolute focus):
 hl.bind(mainMod .. " + CONTROL + ALT + 1", hl.dsp.focus({ monitor = MONITOR1 }))
 hl.bind(mainMod .. " + CONTROL + ALT + 2", hl.dsp.focus({ monitor = MONITOR2 }))

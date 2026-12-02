@@ -7,3 +7,6 @@ hl.window_rule({ match = { class = "^(steam)$" }, workspace = "name:steam", bord
 hl.window_rule({ match = { class = "^(steam)$", float = true }, center = false })
 
 hl.workspace_rule({ workspace = "name:steam", monitor = PRIMARY_MONITOR })
+
+hl.window_rule({ match = { class = "^(discord)$" }, workspace = "name:discord" })
+hl.workspace_rule({ workspace = "name:discord", monitor = PRIMARY_MONITOR })
