@@ -10,3 +10,5 @@ Rules:
 - When running implement-spec, merge a ticket branch into the integration branch myself (`git merge --no-ff`, then run the checks) when it merges cleanly. Spawn a merger subagent only on conflict.
 - When running implement-spec, pass each implementer's report to the spec reviewer, so it can see acceptance checks done by hand.
 - When running implement-spec, after removing the worktrees, delete the merged ticket and review-fix branches with `git branch -d` without asking. Run it from a checkout of the integration branch, since `-d` checks against HEAD. Leave the integration branch alone.
+- When running to-spec, after publishing the spec, if GLOSSARY.md, GLOSSARY-MAP.md or docs/adr/ have changes, create `spec/<issue#>-<slug>` from the current HEAD, commit only those doc files, push with upstream set, and stay on that branch. If there are no doc changes, skip the branch.
+- When running implement-spec, use the spec's `spec/<issue#>-<slug>` branch as the integration branch when it exists, instead of creating a new one.
