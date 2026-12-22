@@ -234,7 +234,7 @@ Status bar: `· PREFIX` indicator on `C-a`, session/host/time on the right, heav
 Keybinds (prefix is `C-a`):
 
 - `C-a v` / `C-a s` – split side by side / stacked
-- `C-h/j/k/l` – move between nvim splits and herdr panes ([nvim-herdr-navigation](https://github.com/bojackduy/nvim-herdr-navigation); install the herdr side with `herdr plugin install bojackduy/nvim-herdr-navigation/herdr-vim-navigator`). `C-a h/j/l` also works.
+- `C-h/j/k/l` – move between nvim splits and herdr panes ([nvim-herdr-navigation](https://github.com/bojackduy/nvim-herdr-navigation); install the herdr side with `herdr plugin install bojackduy/nvim-herdr-navigation/herdr-vim-navigator`). `C-a h/j` also works.
 - `C-a k` – herdr-bar command bar: fuzzy jump to an agent, tab, pane or workspace
 - `C-a a` – hand the tab's name back to automatic naming
 - `C-a x` – close pane
@@ -242,7 +242,8 @@ Keybinds (prefix is `C-a`):
 - `C-a t` – pick a zoxide dir (`ctrl-f` for fd search, `ctrl-o` toggles the file preview), styled like the herdr-bar command bar and open or focus its workspace
 - `C-a g` – lazygit in a split to the right; the pane closes when lazygit quits
 - `C-a y` – yazi in a split to the right, same as lazygit
-- `C-a w` – goto (session navigator); `C-a M-w` – built-in workspace picker
+- `C-a w` – goto (session navigator); `C-a l` – move through the sidebar workspaces, across machines (`j/k` or arrows, then enter)
+- `C-a M-1..9` – jump to an agent by its place in the agent list
 - `C-a r` – reload config; `C-a R` – resize mode
 - `C-a ,` – settings
 - `C-a e` – open scrollback in editor

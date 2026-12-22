@@ -8,8 +8,8 @@ auto_switch = false
 panel_bg = "reset"
 # inactive tabs as plain text, no box
 surface0 = "reset"
-# noctalia garnet palette
-accent = "#990000"
+# noctalia garnet palette; accent is its lighter red, since herdr puts dark text on it
+accent = "#d64545"
 active_row_bg = "#2a2424"
 selection_bg = "#2a2424"
 surface1 = "#3a3a3a"
@@ -37,9 +37,15 @@ close_pane = "prefix+x"
 detach = "prefix+d"
 goto = "prefix+w"
 switch_workspace = "prefix+shift+1..9"
+focus_agent = "prefix+alt+1..9"
 next_workspace = "prefix+alt+n"
 previous_workspace = "prefix+alt+p"
-workspace_picker = "prefix+alt+w"
+workspace_picker = "prefix+l"
+# j/k move through workspaces in navigate mode; by default they move between panes
+navigate_workspace_down = ["j", "down"]
+navigate_workspace_up = ["k", "up"]
+navigate_pane_down = ""
+navigate_pane_up = ""
 
 [[keys.command]]
 key = "prefix+t"
@@ -97,7 +103,7 @@ type = "plugin_action"
 command = "local.vim-navigator.right"
 
 [ui]
-accent = "#990000"
+accent = "#d64545"
 tab_bar_position = "bottom"
 tab_bar_right = [{ type = "zoom" }, { type = "hostname" }, { type = "datetime", format = "%H:%M" }]
 tab_bar_right_separator = " · "
