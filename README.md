@@ -201,7 +201,6 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 
 - zoxide init and `alias cd z`
 - `alias vim nvim` / `alias vi nvim` / `alias yay paru`
-- `herdr` with no args opens (or focuses) a workspace for the current dir, then attaches
 - sources the herdr-automatic-rename shell hook, so tabs rename as soon as a command starts
 - `FZF_CTRL_T_COMMAND` backed by `fd` (hidden files, node_modules/target/.git/.venv/dist excluded), previewed with `fzf-preview`
 
@@ -229,7 +228,7 @@ Status bar: `· PREFIX` indicator on `C-a`, session/host/time on the right, heav
 
 ## herdr
 
-`herdr/.config/herdr/config.toml` mirrors the tmux setup: catppuccin on a black background, tab bar at the bottom with host and time, no outer pane frame. Plain `herdr` in fish starts the server if needed; herdr saves and restores sessions itself. Remove `~/.config/herdr/config.toml` before the first `stow herdr`.
+`herdr/.config/herdr/config.toml` mirrors the tmux setup: catppuccin on a black background, tab bar at the bottom with host and time, no outer pane frame. Plain `herdr` starts the server if needed and attaches; herdr saves and restores sessions itself. Remove `~/.config/herdr/config.toml` before the first `stow herdr`.
 
 Keybinds (prefix is `C-a`):
 

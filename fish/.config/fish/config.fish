@@ -40,17 +40,6 @@ if status is-interactive
     fzf --fish | source
     mise activate fish | source
 
-    # plain `herdr` opens a workspace for the current dir, like `tmux new`
-    function herdr --wraps herdr
-        if test (count $argv) -gt 0; or set -q HERDR_ENV
-            command herdr $argv
-            return
-        end
-        __herdr_up
-        ~/.config/herdr/workspace-picker.sh $PWD >/dev/null
-        command herdr
-    end
-
     function __herdr_up
         command herdr workspace list &>/dev/null; and return
         command herdr server &>/dev/null &
