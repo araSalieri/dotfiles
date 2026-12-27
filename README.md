@@ -10,6 +10,8 @@ dotfiles/
 ├── claude/
 │   └── .claude/
 │       ├── CLAUDE.md             # global Claude Code rules
+│       ├── docs/
+│       │   └── implement-spec.md # rules for the implement-spec skill, read when it runs
 │       └── skills/
 │           └── commit/SKILL.md   # /commit skill
 ├── fish/
@@ -192,8 +194,11 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 `claude/.claude/` (stowed to `~/.claude/`) configures [Claude Code](https://claude.com/claude-code):
 
 - **`CLAUDE.md`** – global rules (ask before destructive commands and commits, write simply, en dashes, grilling skill asks via the `AskUserQuestion` picker)
+- **`docs/`** – rules `CLAUDE.md` points to, so they load only when needed
 - **`settings.json`** – model, plugins, tmux-assistant-resurrect hooks, and agent teams with teammates in tmux split panes (`teammateMode: tmux`)
 - **`skills/commit/`** – `/commit` skill with Conventional Commits rules
+
+After pulling a new file or folder here, such as `docs/`, run `stow claude` again to link it.
 
 ## fish
 
