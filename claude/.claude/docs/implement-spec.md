@@ -1,0 +1,9 @@
+# Rules for running implement-spec
+
+- Expect other sessions to run other specs in the same repo. Run each spec from its own worktree with its integration branch checked out (`git worktree add ../<repo>-spec-<issue#> <integration-branch>`), never two in one checkout. Leave other sessions' worktrees and `ticket/N` branches alone.
+- Use the spec's `spec/<issue#>-<slug>` branch as the integration branch when it exists, instead of creating a new one.
+- Fetch, then merge `origin/<default branch>` into the integration branch before creating the first worktree, since the spec branch can be behind it. Merge it again and rerun the checks before opening the PR.
+- Create each implementer's worktree myself from the integration branch (`git worktree add -b ticket/N .claude/worktrees/ticket-N <integration-branch>`), symlink `node_modules` from the main checkout when the repo has one, and pass the path in the prompt. Don't use the Agent tool's `isolation: "worktree"`: it always bases on the default branch.
+- Merge a ticket branch into the integration branch myself (`git merge --no-ff`, then run the checks) when it merges cleanly. Spawn a merger subagent only on conflict.
+- Pass each implementer's report to the spec reviewer, so it can see acceptance checks done by hand.
+- After removing the worktrees, delete the merged ticket and review-fix branches with `git branch -d` without asking. Run it from a checkout of the integration branch, since `-d` checks against HEAD. Leave the integration branch alone.

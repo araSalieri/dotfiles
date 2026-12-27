@@ -7,10 +7,5 @@ Rules:
 - When documenting, don't wrap lines at a fixed width. Keep each paragraph or list item on one line.
 - When running the grilling skill, ask each round with the ask_user_question tool (recommended answer as the first option) instead of the markdown format.
 - Stop named background agents with TaskStop once their work is merged or no longer needed. They go idle instead of exiting.
-- When running implement-spec, create each implementer's worktree myself from the integration branch (`git worktree add -b ticket/N .claude/worktrees/ticket-N <integration-branch>`), symlink `node_modules` from the main checkout when the repo has one, and pass the path in the prompt. Don't use the Agent tool's `isolation: "worktree"`: it always bases on the default branch.
-- When running implement-spec, merge a ticket branch into the integration branch myself (`git merge --no-ff`, then run the checks) when it merges cleanly. Spawn a merger subagent only on conflict.
-- When running implement-spec, pass each implementer's report to the spec reviewer, so it can see acceptance checks done by hand.
-- When running implement-spec, after removing the worktrees, delete the merged ticket and review-fix branches with `git branch -d` without asking. Run it from a checkout of the integration branch, since `-d` checks against HEAD. Leave the integration branch alone.
+- Before running implement-spec, read `~/.claude/docs/implement-spec.md` and follow its rules.
 - When running to-spec, after publishing the spec, if GLOSSARY.md, GLOSSARY-MAP.md or docs/adr/ have changes, create `spec/<issue#>-<slug>` from the current HEAD, commit only those doc files, push with upstream set, and stay on that branch. If there are no doc changes, skip the branch.
-- When running implement-spec, use the spec's `spec/<issue#>-<slug>` branch as the integration branch when it exists, instead of creating a new one.
-- When running implement-spec, expect other sessions to run other specs in the same repo. Run each spec from its own worktree with its integration branch checked out (`git worktree add ../<repo>-spec-<issue#> <integration-branch>`), never two in one checkout. Leave other sessions' worktrees and `ticket/N` branches alone.
