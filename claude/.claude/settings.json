@@ -2,6 +2,10 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "model": "opus",
   "hooks": {
     "SessionStart": [
@@ -14,13 +18,34 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
+          }
+        ]
       }
     ]
   },
   "enabledPlugins": {
     "engineering@synced": false,
     "mattpocock-skills@claude-plugins-official": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "obsidian-visual-skills@axton-obsidian-visual-skills": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -28,11 +53,17 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       }
+    },
+    "axton-obsidian-visual-skills": {
+      "source": {
+        "source": "github",
+        "repo": "axtonliu/axton-obsidian-visual-skills"
+      }
     }
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
     }
   },
   "pluginConfigs": {
@@ -43,6 +74,6 @@
       }
     }
   },
-  "theme": "dark-ansi",
-  "tui": "default"
+  "tui": "default",
+  "theme": "dark-ansi"
 }
