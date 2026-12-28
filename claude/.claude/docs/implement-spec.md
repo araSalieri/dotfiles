@@ -7,3 +7,4 @@
 - Merge a ticket branch into the integration branch myself (`git merge --no-ff`, then run the checks) when it merges cleanly. Spawn a merger subagent only on conflict.
 - Pass each implementer's report to the spec reviewer, so it can see acceptance checks done by hand.
 - After removing the worktrees, delete the merged ticket and review-fix branches with `git branch -d` without asking. Run it from a checkout of the integration branch, since `-d` checks against HEAD. Leave the integration branch alone.
+- When I say the PR is merged, confirm it with `gh pr view <PR#> --json state`, then clean up the spec's worktree without asking: from the main checkout, run `git worktree remove ../<repo>-spec-<issue#>`, plus any of this spec's ticket worktrees still left. Never use `--force`. If git refuses because of uncommitted files, show me what they are.
