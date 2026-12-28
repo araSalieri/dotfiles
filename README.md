@@ -95,6 +95,7 @@ dotfiles/
 │       ├── herdr/
 │       │   ├── config.toml          # tmux-like keys and look
 │       │   ├── workspace-picker.sh  # prefix+t zoxide/fd workspace picker
+│       │   ├── move-workspace.py    # prefix+alt+j/k reorder workspaces
 │       │   └── plugins/config/herdr-bar/config.json  # herdr-bar options
 │       └── herdr-automatic-rename/
 │           └── config.sh            # tab naming style
