@@ -1,9 +1,12 @@
 # Rules for running implement-spec
 
 - Expect other sessions to run other specs in the same repo. Run each spec from its own worktree with its integration branch checked out (`git worktree add ../<repo>-spec-<issue#> <integration-branch>`), never two in one checkout. Leave other sessions' worktrees and `ticket/N` branches alone.
+- When the spec has no tickets, create them first as sub-issues of the spec with blocking edges. Write any field or name that two tickets share into both, so they can be built at the same time.
 - Use the spec's `spec/<issue#>-<slug>` branch as the integration branch when it exists, instead of creating a new one.
+- When the main checkout is on the spec branch, as to-spec leaves it, switch it to the default branch before adding the spec's worktree. Git refuses the same branch in two worktrees.
 - Fetch, then merge `origin/<default branch>` into the integration branch before creating the first worktree, since the spec branch can be behind it. Merge it again and rerun the checks before opening the PR.
 - Create each implementer's worktree myself from the integration branch (`git worktree add -b ticket/N .claude/worktrees/ticket-N <integration-branch>`), symlink `node_modules` from the main checkout when the repo has one, and pass the path in the prompt. Don't use the Agent tool's `isolation: "worktree"`: it always bases on the default branch.
+- Work on worktrees with `git -C <path>` or in a subshell, so the session's folder stays at the main checkout. A plain `cd` into a ticket's worktree can carry over to other agents.
 - Run tickets that rework the same component one after the other, even when no blocking edge says so.
 - Implementers run the type check and the tests their change touches, in the foreground with a 10 minute timeout, then report. I run the full check after each merge. Say so in the prompt: an agent that waits on a background check goes idle and never reports.
 - Merge a ticket branch into the integration branch myself (`git merge --no-ff`, then run the checks) when it merges cleanly. Spawn a merger subagent only on conflict. After a conflict is resolved, run the type check before the tests.
