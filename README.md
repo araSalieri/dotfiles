@@ -36,7 +36,7 @@ dotfiles/
 │           └── kitty.conf      # default terminal; renders herdr pane images (yazi previews)
 ├── git/
 │   └── git/
-│       └── ignore                 # global gitignore (`.pi/hindsight/*`)
+│       └── ignore                 # global gitignore (superpowers files)
 ├── hypr/
 │   └── .config/
 │       └── hypr/
@@ -75,17 +75,13 @@ dotfiles/
 │   └── .pi/
 │       └── agent/
 │           ├── APPEND_SYSTEM.md        # extra system-prompt rules
-│           ├── hindsight.json          # pi-hindsight memory endpoint & banks
 │           ├── settings.json           # models, packages, subagent models
-│           ├── themes/
-│           │   └── dark-noborder.json  # borderless dark theme
+│           ├── pi-fff.json            # pi-fff override mode
 │           └── extensions/
 │               ├── commit.ts           # /commit command + validating commit tool
 │               ├── herdr-agent-state.ts # installed by herdr: reports pi state to herdr
-│               ├── learning-mode.ts    # /learn Socratic tutor mode
-│               ├── minimal-editor.ts   # borderless `>` input editor
 │               └── pi-permission-system/
-│                   └── config.json    # tool/permission rules (rm ask/deny, sudo ask, .env ask)
+│                   └── config.json    # tool/permission rules (rm ask/deny, sudo ask, .env deny)
 ├── noctalia/
 │   └── .config/
 │       └── noctalia/
@@ -182,13 +178,11 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 
 `pi/.pi/agent/` (stowed to `~/.pi/agent/`) configures the [pi coding agent](https://github.com/earendil-works/pi):
 
-- **`settings.json`** – default, commit and subagent model (`deepseek/deepseek-flash`), default and commit thinking level, pi packages (`pi-web-access`, `pi-subagents`, `rpiv-ask-user-question`, `rpiv-todo`, `pi-lens`, `pi-fff`, `pi-permission-system`, `pi-notify`, `ponytail`), built-in MCP and `codemode`, subagent watchdog, and the `dark-noborder` theme
+- **`settings.json`** – default, commit and subagent model (`deepseek/deepseek-flash`), default and commit thinking level, pi packages (`pi-web-access`, `pi-subagents`, `rpiv-ask-user-question`, `rpiv-todo`, `pi-lens`, `pi-fff`, `pi-permission-system`, `ponytail`, `pi-slate`), built-in MCP and `codemode`, subagent watchdog, and pi-slate's `black-metal` theme
+- **`pi-fff.json`** – override mode, so pi-fff replaces pi's `grep` and `find`
 - **`extensions/commit.ts`** – `/commit` switches to the commit model, has the agent write a Conventional Commits message, then a `commit` tool validates it, stages everything and commits; tests in `extensions/tests/`
-- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, `rm -rf` denied, `rm`/`sudo`/`.env` writes ask (audit log gitignored)
-- **`extensions/minimal-editor.ts`** – replaces pi's bordered input editor with a `>` prompt
-- **`extensions/learning-mode.ts`** – `/learn` toggles Socratic tutor mode: you write all the code, pi guides (edit/write tools blocked), `learning` shown in the footer; state resets each session
-- **`APPEND_SYSTEM.md`** – extra system-prompt rules (read local files first, ask before destructive commands and commits, write simply, en dashes, no line wrapping)
-- **`hindsight.json`** – points pi-hindsight at the memory server and the `memories` project bank (pi-hindsight is not in `packages` right now)
+- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, `rm -rf` and `.env` files denied, `rm`/`sudo` ask (audit log gitignored)
+- **`APPEND_SYSTEM.md`** – extra system-prompt rules (read local files first, write simply, commas over dashes, no line wrapping, no AI attribution)
 
 ## Claude Code
 
@@ -265,7 +259,7 @@ Uninstalling a plugin leaves its open panes running; close them with `herdr pane
 
 ## git
 
-`git/git/ignore` is installed as the global gitignore via `core.excludesFile` and excludes `.pi/hindsight/*` (pi-hindsight runtime state).
+`git/git/ignore` is installed as the global gitignore via `core.excludesFile` and excludes `docs/superpowers/*` and `.superpowers/*`.
 
 ## Neovim Plugins
 
