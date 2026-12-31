@@ -179,7 +179,7 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 
 `pi/.pi/agent/` (stowed to `~/.pi/agent/`) configures the [pi coding agent](https://github.com/earendil-works/pi):
 
-- **`settings.json`** – default, commit and subagent model (`deepseek/deepseek-flash`), default and commit thinking level, pi packages (`pi-web-access`, `pi-subagents`, `rpiv-ask-user-question`, `rpiv-todo`, `pi-lens`, `pi-fff`, `pi-permission-system`, `ponytail`, `pi-slate`), built-in MCP and `codemode`, subagent watchdog, and pi-slate's `black-metal` theme
+- **`settings.json`** – default, commit and subagent model (`deepseek/deepseek-flash`), default and commit thinking level, pi packages (`pi-web-access`, `pi-subagents`, `rpiv-ask-user-question`, `rpiv-todo`, `pi-lens`, `pi-fff`, `pi-permission-system`, `ponytail`, `pi-slate`, `modern-web-guidance`), built-in MCP and `codemode`, subagent watchdog, and pi-slate's `black-metal` theme
 - **`pi-fff.json`** – override mode, so pi-fff replaces pi's `grep` and `find`
 - **`pi-slate.json`** – pi-slate surfaces, footer and sidebar sections. Saving settings in pi replaces the symlink with a regular file, so copy it back here and relink
 - **`extensions/commit.ts`** – `/commit` switches to the commit model, has the agent write a Conventional Commits message, then a `commit` tool validates it, stages everything and commits; tests in `extensions/tests/`

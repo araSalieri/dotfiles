@@ -9,7 +9,8 @@
     "npm:@ff-labs/pi-fff",
     "npm:@gotgenes/pi-permission-system",
     "npm:@dietrichgebert/ponytail",
-    "npm:pi-slate"
+    "npm:pi-slate",
+    "npm:modern-web-guidance"
   ],
   "theme": "black-metal",
   "quietStartup": true,
