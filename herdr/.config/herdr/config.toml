@@ -8,12 +8,13 @@ auto_switch = false
 panel_bg = "reset"
 # inactive tabs as plain text, no box
 surface0 = "reset"
-# noctalia garnet palette; accent is its lighter red, since herdr puts dark text on it
-accent = "#d64545"
+# noctalia garnet palette. The active tab draws surface_dim text on an accent block,
+# so this pair makes it red text with no block. surface_dim also colors the sidebar lines.
+accent = "reset"
 active_row_bg = "#2a2424"
 selection_bg = "#2a2424"
 surface1 = "#3a3a3a"
-surface_dim = "#121212"
+surface_dim = "#a03030"
 overlay0 = "#7a7070"
 overlay1 = "#c4bcbc"
 text = "#e8e0e0"
@@ -115,13 +116,14 @@ type = "plugin_action"
 command = "local.vim-navigator.right"
 
 [ui]
-accent = "#d64545"
+accent = "reset"
 tab_bar_position = "bottom"
 tab_bar_right = [{ type = "zoom" }, { type = "hostname" }, { type = "datetime", format = "%H:%M" }]
 tab_bar_right_separator = " · "
 sidebar_collapsed_mode = "hidden"  # default is "compact"
+pane_borders = "off"
 pane_outer_borders = false
-pane_gaps = false
+pane_gaps = true
 prompt_new_tab_name = false
 pane_scrollbars = false
 
