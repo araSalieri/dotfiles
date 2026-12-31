@@ -183,7 +183,7 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 - **`pi-fff.json`** – override mode, so pi-fff replaces pi's `grep` and `find`
 - **`pi-slate.json`** – pi-slate surfaces, footer and sidebar sections. Saving settings in pi replaces the symlink with a regular file, so copy it back here and relink
 - **`extensions/commit.ts`** – `/commit` switches to the commit model, has the agent write a Conventional Commits message, then a `commit` tool validates it, stages everything and commits; tests in `extensions/tests/`
-- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, `rm -rf`, `.env` files and `~/.ssh` denied, `rm`, `sudo`, `git reset --hard` and force push ask (audit log gitignored)
+- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, recursive force `rm`, `.env` and `*.pem` files, `~/.ssh` and stored logins denied; `rm`, `sudo` and git or `gh` commands that lose work ask (audit log gitignored)
 - **`APPEND_SYSTEM.md`** – extra system-prompt rules (read local files first, write simply, commas over dashes, no line wrapping, no AI attribution)
 
 ## Claude Code
