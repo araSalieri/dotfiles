@@ -5,13 +5,23 @@
       "*": "allow",
       "*.env": "deny",
       "*.env.*": "deny",
-      "*.env.example": "allow"
+      "*.env.example": "allow",
+      "~/.ssh": "deny",
+      "~/.ssh/*": "deny"
     },
     "bash": {
       "*": "allow",
       "rm *": "ask",
       "rm -rf *": "deny",
-      "sudo *": "ask"
+      "sudo *": "ask",
+      "git reset *--hard*": "ask",
+      "git -C * reset *--hard*": "ask",
+      "git push *--force*": "ask",
+      "git push -f*": "ask",
+      "git push * -f*": "ask",
+      "git -C * push *--force*": "ask",
+      "git -C * push -f*": "ask",
+      "git -C * push * -f*": "ask"
     },
     "write": "allow",
     "edit": "allow",

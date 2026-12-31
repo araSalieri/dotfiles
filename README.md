@@ -82,7 +82,7 @@ dotfiles/
 │               ├── commit.ts           # /commit command + validating commit tool
 │               ├── herdr-agent-state.ts # installed by herdr: reports pi state to herdr
 │               └── pi-permission-system/
-│                   └── config.json    # tool/permission rules (rm ask/deny, sudo ask, .env deny)
+│                   └── config.json    # tool/permission rules (rm, sudo, git, .env, ~/.ssh)
 ├── noctalia/
 │   └── .config/
 │       └── noctalia/
@@ -183,7 +183,7 @@ Tools that change default apps (`xdg-mime`, a browser's "make default") replace 
 - **`pi-fff.json`** – override mode, so pi-fff replaces pi's `grep` and `find`
 - **`pi-slate.json`** – pi-slate surfaces, footer and sidebar sections. Saving settings in pi replaces the symlink with a regular file, so copy it back here and relink
 - **`extensions/commit.ts`** – `/commit` switches to the commit model, has the agent write a Conventional Commits message, then a `commit` tool validates it, stages everything and commits; tests in `extensions/tests/`
-- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, `rm -rf` and `.env` files denied, `rm`/`sudo` ask (audit log gitignored)
+- **`extensions/pi-permission-system/`** – permission rules: everything allowed by default, `rm -rf`, `.env` files and `~/.ssh` denied, `rm`, `sudo`, `git reset --hard` and force push ask (audit log gitignored)
 - **`APPEND_SYSTEM.md`** – extra system-prompt rules (read local files first, write simply, commas over dashes, no line wrapping, no AI attribution)
 
 ## Claude Code
