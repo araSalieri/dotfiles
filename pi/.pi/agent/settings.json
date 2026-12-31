@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.3.0",
+  "lastChangelogVersion": "1.12.0",
   "packages": [
     "npm:pi-web-access",
     "npm:pi-subagents",
@@ -9,20 +9,26 @@
     "npm:@ff-labs/pi-fff",
     "npm:@gotgenes/pi-permission-system",
     "npm:pi-notify",
-    "npm:@dietrichgebert/ponytail"
+    "npm:@dietrichgebert/ponytail",
+    "npm:pi-slate"
   ],
-  "theme": "dark-noborder",
+  "theme": "black-metal",
   "quietStartup": true,
   "editorPaddingX": 1,
   "hideThinkingBlock": false,
-  "extensions": ["+builtin:mcp"],
+  "extensions": [
+    "+builtin:mcp",
+    "-extensions/minimal-editor.ts"
+  ],
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
   "defaultCommitProvider": "deepseek",
   "defaultCommitModel": "deepseek-flash",
   "defaultCommitThinkingLevel": "low",
   "defaultThinkingLevel": "max",
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "subagents": {
     "defaultProvider": "deepseek",
     "defaultModel": "deepseek-flash",
@@ -36,5 +42,15 @@
       }
     }
   },
-  "deviceId": "10ef086b-fc35-4205-95dc-2a590a53f00f"
+  "deviceId": "10ef086b-fc35-4205-95dc-2a590a53f00f",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.9.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "58.1.1",
+    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.5"
+  },
+  "themes": [
+    "+themes/dark-noborder.json"
+  ]
 }
