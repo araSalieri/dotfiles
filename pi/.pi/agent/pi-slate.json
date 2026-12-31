@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "surfaces": [
+    "header",
+    "footer",
+    "editor",
+    "sidebar",
+    "tool-cards"
+  ],
+  "composerMetadata": "standard",
+  "focused": false,
+  "footer": "standard",
+  "sidebarTokenDetails": true,
+  "sidebarSections": {
+    "prompts": true,
+    "mcp": true,
+    "skills": true
+  }
+}
